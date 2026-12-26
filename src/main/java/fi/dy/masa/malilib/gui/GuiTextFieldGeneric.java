@@ -39,6 +39,8 @@ public class GuiTextFieldGeneric extends TextFieldWidget
             }
 
             this.setFocusedWrapper(true);
+            // <ai>super.mouseClicked() has already set the focus, so setFocusedWrapper() doesn't see a change</ai>
+            MinecraftClient.getInstance().keyboard.enableRepeatEvents(true);
 
             return true;
         }
